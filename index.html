@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(135deg, #ffe6ea, #f7b7c3);
+      color: #4a1c1c;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+    }
+
+    .heart {
+      font-size: 4rem;
+      animation: beat 1.2s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    .buttons {
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: white;
+      margin-right: 15px;
+    }
+
+    #noBtn {
+      background: #aaa;
+      color: white;
+      position: absolute;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .photos img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    footer {
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="card">
+      <div class="heart">❤️</div>
+      <h1>Will You Be My Valentine?</h1>
+      <p>Only one answer is allowed 😉</p>
+
+      <div class="buttons">
+        <button id="yesBtn" onclick="yesClick()">YES ❤️</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😜</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Our Moments 💑</h2>
+      <div class="photos">
+        <img src="image1.jpg" alt="Our photo">
+        <img src="image2.jpg" alt="Our photo">
+        <img src="image3.jpg" alt="Our photo">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Our Little Miracle 👶❤️</h2>
+      <p>Made with love, forever our blessing.</p>
+      <div class="photos">
+        <img src="baby.jpg" alt="Our baby">
+      </div>
+    </div>
+
+    <footer>
+      With all my love 💕<br>
+      — Your Wife
+    </footer>
+
+  </div>
+
+  <script>
+    function moveNo() {
+      const noBtn = document.getElementById("noBtn");
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function yesClick() {
+      document.body.innerHTML = `
+        <div style="
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          height:100vh;
+          flex-direction:column;
+          background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+          text-align:center;">
+          <h1 style="font-size:3rem;">Yay! 💖</h1>
+          <p style="font-size:1.5rem;">Forever my Valentine ❤️</p>
+          <div style="font-size:4rem;">💑💞👶</div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
